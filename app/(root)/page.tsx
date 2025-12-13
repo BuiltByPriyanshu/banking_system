@@ -1,7 +1,40 @@
+import HeaderBox from "@/components/HeaderBox";
+import RightSidebar from "@/components/RightSidebar";
+import TotalBalanceBox from "@/components/TotalBalanceBox";
 import React from "react";
 
 const Home = () => {
-  return <div>page</div>;
+const loggedIn = {firstName :'Priyanshu', lastName : "Singh" , email : "Priyanshuapr447@gmail.com"};
+
+  return (
+    <section className = "home">
+      <div className = "home-content">
+        <header className="home-header">
+          <HeaderBox
+            type = "greeting"
+            title = "Welcome back, "
+            user = {loggedIn?.firstName || 'Guest'}
+            subtext = "Here's what's happening with your account today."
+          />
+          <TotalBalanceBox 
+          accounts = {[]}
+          totalBanks = {1}
+          totalCurrentBalance = {1250.35}
+          />
+
+
+        </header>
+        RECENT TRANSACTIONS
+        </div>
+
+        <RightSidebar
+            user = {loggedIn}
+            transactions = {[]}
+            banks = {[ {currentBalance : 123.50} , {currentBalance : 456.75} ]}
+        /> 
+
+    </section>
+  )
 }
 
 export default Home;
